@@ -142,3 +142,65 @@ def test_lookalike_detection_uses_registered_domain_label():
         "lookalike domain" in finding.lower()
         for finding in result["findings"]
     )
+
+
+def test_external_redirect_parameter_is_flagged():
+    result = analyze_url(
+        "https://example.com/login?redirect=https://evil.example"
+    )
+    assert result["valid"] is True
+    assert any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_internal_redirect_path_is_not_flagged():
+    result = analyze_url(
+        "https://example.com/login?next=/dashboard"
+    )
+    assert result["valid"] is True
+    assert not any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_redirect_parameter_without_value_is_not_flagged():
+    result = analyze_url("https://example.com/login?redirect=")
+    assert result["valid"] is True
+    assert not any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_normal_url_without_redirect_is_not_flagged():
+    result = analyze_url("https://example.com/products")
+    assert result["valid"] is True
+    assert not any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_protocol_relative_external_redirect_is_flagged():
+    result = analyze_url(
+        "https://example.com/login?next=//evil.example"
+    )
+    assert result["valid"] is True
+    assert any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_same_hostname_redirect_is_not_flagged():
+    result = analyze_url(
+        "https://example.com/login?next=https://example.com/dashboard"
+    )
+    assert result["valid"] is True
+    assert not any(
+        "external redirect" in finding.lower()
+        for finding in result["findings"]
+    )

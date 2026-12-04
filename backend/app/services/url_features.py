@@ -1,7 +1,7 @@
 import ipaddress
 from difflib import SequenceMatcher
 import re
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlparse
 
 SUSPICIOUS_WORDS = {
     "login", "verify", "update", "secure", "account",
@@ -105,6 +105,46 @@ def has_lookalike_domain(host: str) -> bool:
     return False
 
 
+REDIRECT_PARAMETERS = {
+    "redirect", "redirect_url", "redirect_uri",
+    "return", "return_url", "continue",
+    "next", "url", "target", "destination",
+}
+
+
+def has_external_redirect(parsed_url) -> bool:
+    source_host = (parsed_url.hostname or "").lower().rstrip(".")
+
+    if not source_host:
+        return False
+
+    for key, value in parse_qsl(parsed_url.query):
+        if key.lower() not in REDIRECT_PARAMETERS:
+            continue
+
+        target = value.strip()
+
+        if not target:
+            continue
+
+        if target.startswith("//"):
+            destination = urlparse("https:" + target)
+        elif re.match(r"^https?://", target, re.IGNORECASE):
+            destination = urlparse(target)
+        else:
+            continue
+
+        destination_host = (
+            (destination.hostname or "").lower().rstrip(".")
+        )
+
+        if destination_host and destination_host != source_host:
+            return True
+
+    return False
+
+
+
 def analyze_url(url: str) -> dict:
     candidate = url.strip()
 
@@ -172,6 +212,11 @@ def analyze_url(url: str) -> dict:
 
     findings = []
     host = hostname.lower()
+
+    if has_external_redirect(parsed):
+        findings.append(
+            "URL contains a possible external redirect destination"
+        )
 
     if has_brand_impersonation(host):
         findings.append(
