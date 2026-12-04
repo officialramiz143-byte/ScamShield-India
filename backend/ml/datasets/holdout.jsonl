@@ -1,0 +1,20 @@
+{"id": "SS-0010", "text": "Scan this QR code and enter your UPI PIN to get your prize.", "label": 1, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0081", "text": "You can track your shipment using the tracking number on the official website.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0089", "text": "आपका बिजली बिल ऑनलाइन उपलब्ध है।", "label": 0, "category": "utility_service", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0003", "text": "Bank KYC pending. Share your OTP now to restore account access.", "label": 1, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0043", "text": "आपने इनाम जीता है। राशि पाने के लिए प्रोसेसिंग फीस दें।", "label": 1, "category": "prize_investment", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0083", "text": "Your delivery address was updated successfully.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0071", "text": "Please bring your resume and certificates to the interview.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0100", "text": "The course certificate can be claimed after completing all modules.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0048", "text": "Police digital arrest notice. Transfer money immediately for verification.", "label": 1, "category": "impersonation", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0095", "text": "Your examination timetable is now available.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0072", "text": "Aapka interview kal subah 10 baje hai.", "label": 0, "category": "job_recruitment", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0068", "text": "The refund has been processed to your original payment method.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0013", "text": "Your UPI refund is pending. Share your OTP to receive ₹5000.", "label": 1, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0023", "text": "Pay the training fee now to guarantee your placement.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0027", "text": "Aapka parcel rok diya gaya hai. Release ke liye fee pay karein.", "label": 1, "category": "courier_fraud", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0011", "text": "Aapko payment receive karne ke liye UPI PIN dalna hoga.", "label": 1, "category": "upi_payment", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0046", "text": "Aaj invest karo aur guaranteed double return pao. Limited offer!", "label": 1, "category": "prize_investment", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0002", "text": "Your account will be frozen today. Verify your banking details immediately.", "label": 1, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0063", "text": "Aapka payment successfully receive ho gaya hai.", "label": 0, "category": "upi_payment", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0094", "text": "Please verify your account details in the official college portal.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}

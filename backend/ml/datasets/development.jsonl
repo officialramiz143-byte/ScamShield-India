@@ -1,0 +1,80 @@
+{"id": "SS-0007", "text": "बैंक खाता बंद होने से बचाने के लिए अभी OTP भेजें।", "label": 1, "category": "banking_kyc", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0030", "text": "Your courier will be returned unless you verify your card details.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0085", "text": "Your electricity bill is due on the 15th of this month.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0034", "text": "Bijli connection cut ho jayega. Bill payment ke liye is link par click karo.", "label": 1, "category": "utility_fraud", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0051", "text": "आपके खिलाफ केस दर्ज है। मामला बंद करने के लिए पैसे भेजें।", "label": 1, "category": "impersonation", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0084", "text": "The parcel is expected to arrive tomorrow afternoon.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0036", "text": "बिजली कनेक्शन काटने से बचाने के लिए अभी भुगतान करें।", "label": 1, "category": "utility_fraud", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0078", "text": "Your package has been shipped successfully.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0050", "text": "Main bank manager bol raha hoon. Account verify karne ke liye PIN batao.", "label": 1, "category": "impersonation", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0091", "text": "Please check the official government website for benefit eligibility.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0079", "text": "Aapka parcel kal deliver kiya jayega.", "label": 0, "category": "courier_delivery", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0056", "text": "Never share your OTP, password or PIN with anyone.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0057", "text": "Aap apne bank branch mein KYC documents jama kar sakte hain.", "label": 0, "category": "banking_kyc", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0066", "text": "Your electricity bill payment receipt is available.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0014", "text": "आपका रिफंड तैयार है। पैसे पाने के लिए UPI PIN डालें।", "label": 1, "category": "upi_payment", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0082", "text": "The courier company will contact you if delivery needs to be rescheduled.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0042", "text": "Double your money in seven days with guaranteed profit.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0053", "text": "Your bank KYC appointment is confirmed at the branch.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0062", "text": "Please use your UPI PIN only inside your trusted payment application.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0020", "text": "Without interview, earn ₹5000 daily. Pay a small joining deposit.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0033", "text": "Your electricity connection will be disconnected tonight. Pay immediately.", "label": 1, "category": "utility_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0070", "text": "There is no registration fee for this recruitment process.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0019", "text": "Job confirm karne ke liye registration fee abhi transfer karo.", "label": 1, "category": "job_fraud", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0028", "text": "Your package is stuck at customs. Transfer the clearance charge now.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0059", "text": "Your account balance was updated successfully.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0044", "text": "Invest ₹2000 now and receive guaranteed daily income.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0040", "text": "Guaranteed 30 percent monthly returns. Transfer your investment today.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0058", "text": "बैंक शाखा में KYC अपडेट करने के लिए पहचान पत्र साथ लाएं।", "label": 0, "category": "banking_kyc", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0008", "text": "Your KYC verification failed. Pay a service fee to unlock your account.", "label": 1, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0074", "text": "The company will contact shortlisted candidates by email.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0090", "text": "Your government application status is available on the official portal.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0022", "text": "Your recruitment is approved. Send ₹999 to receive your offer letter.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0012", "text": "Refund lene ke liye abhi ₹10 verification charge pay karein.", "label": 1, "category": "upi_payment", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0088", "text": "Bijli ka bill agle hafte due hai.", "label": 0, "category": "utility_service", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0041", "text": "Congratulations! Claim your free gift by paying a delivery charge.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0047", "text": "I am calling from bank support. Tell me your OTP to resolve the issue.", "label": 1, "category": "impersonation", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0096", "text": "Please update your profile information before Monday.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0032", "text": "Your delivery is blocked. Share OTP with our agent to release it.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0018", "text": "Work from home guaranteed income. Pay the joining fee today.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0031", "text": "Pay a customs fee through this link to receive your parcel.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0077", "text": "Your parcel is out for delivery today.", "label": 0, "category": "courier_delivery", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0016", "text": "Send money to this UPI ID to activate your cashback reward.", "label": 1, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0029", "text": "पार्सल जारी करने के लिए तुरंत डिलीवरी शुल्क जमा करें।", "label": 1, "category": "courier_fraud", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0004", "text": "Aapka bank account block ho jayega. KYC verify karne ke liye OTP bhejein.", "label": 1, "category": "banking_kyc", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0005", "text": "Aapki KYC expire ho gayi hai. Link par click karke account activate karein.", "label": 1, "category": "banking_kyc", "language": "hinglish", "source_type": "synthetic"}
+{"id": "SS-0045", "text": "Your lottery reward is approved. Share your bank details to collect it.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0069", "text": "Your job interview is scheduled for Monday at 10 AM.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0009", "text": "Enter your UPI PIN to receive the pending refund.", "label": 1, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0015", "text": "Pay ₹5 now to release your pending UPI cashback.", "label": 1, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0067", "text": "Do not enter your UPI PIN to receive money.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0039", "text": "You have won ₹1 lakh. Pay a processing fee to claim your prize.", "label": 1, "category": "prize_investment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0054", "text": "Please visit your bank branch with identity documents for KYC.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0025", "text": "Your parcel is on hold. Pay a release fee immediately.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0061", "text": "Your UPI payment of ₹500 was successful.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0092", "text": "The subsidy application window closes at the end of this month.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0099", "text": "Please confirm your account access with the IT administrator.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0017", "text": "Congratulations, you are selected. Pay a registration fee to confirm your job.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0055", "text": "Your bank statement is ready to download from the official application.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0075", "text": "Your offer letter is available in the official careers portal.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0073", "text": "नौकरी के आवेदन के लिए कोई शुल्क नहीं लिया जाएगा।", "label": 0, "category": "job_recruitment", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0093", "text": "Urgent: please bring your documents to class tomorrow.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0097", "text": "Never share your password with anyone, even if they claim to be support.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0037", "text": "Pay a verification charge to prevent your electricity meter from being disabled.", "label": 1, "category": "utility_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0006", "text": "Your bank account is suspended. Enter your PIN to reactivate it.", "label": 1, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0064", "text": "आपका ₹500 का भुगतान सफल रहा।", "label": 0, "category": "upi_payment", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0021", "text": "नौकरी पक्की करने के लिए पहले सिक्योरिटी फीस जमा करें।", "label": 1, "category": "job_fraud", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0035", "text": "Your power bill is overdue. Share your OTP to stop disconnection.", "label": 1, "category": "utility_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0038", "text": "Electricity department notice: transfer the pending amount to this personal UPI ID.", "label": 1, "category": "utility_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0001", "text": "Your bank KYC has expired. Click this link to prevent account suspension.", "label": 1, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0026", "text": "Delivery failed. Update your address and pay ₹25 to reschedule.", "label": 1, "category": "courier_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0052", "text": "This is customer support. Share your password to restore access.", "label": 1, "category": "impersonation", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0087", "text": "The electricity department has scheduled a meter inspection.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0065", "text": "The shop accepts UPI payments and card payments.", "label": 0, "category": "upi_payment", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0060", "text": "The bank will never ask you to disclose your password.", "label": 0, "category": "banking_kyc", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0098", "text": "The project payment discussion will take place during tomorrow's meeting.", "label": 0, "category": "general", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0080", "text": "आपका पार्सल डिलीवरी के लिए भेज दिया गया है।", "label": 0, "category": "courier_delivery", "language": "hi", "source_type": "synthetic"}
+{"id": "SS-0049", "text": "Your SIM will be blocked. Share your OTP with our telecom officer.", "label": 1, "category": "impersonation", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0024", "text": "We have selected you for a remote job. Share your bank OTP for salary setup.", "label": 1, "category": "job_fraud", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0086", "text": "Your mobile recharge of ₹299 was successful.", "label": 0, "category": "utility_service", "language": "en", "source_type": "synthetic"}
+{"id": "SS-0076", "text": "We will never ask you to transfer money for recruitment.", "label": 0, "category": "job_recruitment", "language": "en", "source_type": "synthetic"}
