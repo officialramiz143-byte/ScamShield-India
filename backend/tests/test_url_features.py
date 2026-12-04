@@ -234,3 +234,24 @@ def test_shortener_name_in_subdomain_is_not_flagged():
     result = analyze_url("https://bit.ly.example.com")
     assert result["valid"] is True
     assert not any("url shortener" in finding.lower() for finding in result["findings"])
+
+
+def test_normal_percent_encoded_query_is_not_flagged():
+    result = analyze_url("https://example.com/search?q=hello%20world")
+    assert result["valid"] is True
+    assert not any("encoding" in finding.lower() for finding in result["findings"])
+
+
+def test_percent_encoded_hostname_is_rejected():
+    result = analyze_url("https://exa%6Dple.com")
+    assert result["valid"] is False
+
+
+def test_encoded_path_is_not_automatically_flagged():
+    result = analyze_url("https://example.com/%2Faccount")
+    assert result["valid"] is True
+
+
+def test_encoded_query_separator_is_not_automatically_flagged():
+    result = analyze_url("https://example.com/search?q=hello%26admin%3Dtrue")
+    assert result["valid"] is True
