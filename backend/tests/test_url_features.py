@@ -85,3 +85,60 @@ def test_brand_name_in_url_path_is_not_brand_impersonation():
     result = analyze_url("https://example.com/paypal/login")
     assert result["valid"] is True
     assert not any("brand impersonation" in finding.lower() for finding in result["findings"])
+
+
+def test_paypal_lookalike_domain_is_flagged():
+    result = analyze_url("https://paypa1.com")
+    assert result["valid"] is True
+    assert any("lookalike domain" in finding.lower() for finding in result["findings"])
+
+
+def test_google_lookalike_domain_is_flagged():
+    result = analyze_url("https://g00gle.com")
+    assert result["valid"] is True
+    assert any("lookalike domain" in finding.lower() for finding in result["findings"])
+
+
+def test_amazon_lookalike_domain_is_flagged():
+    result = analyze_url("https://arnazon.com")
+    assert result["valid"] is True
+    assert any("lookalike domain" in finding.lower() for finding in result["findings"])
+
+
+def test_unrelated_domain_is_not_flagged_as_lookalike():
+    result = analyze_url("https://example.com")
+    assert result["valid"] is True
+    assert not any("lookalike domain" in finding.lower() for finding in result["findings"])
+
+
+def test_official_brand_domains_are_not_lookalikes():
+    for url in (
+        "https://paypal.com",
+        "https://google.com",
+        "https://amazon.com",
+        "https://sbi.co.in",
+    ):
+        result = analyze_url(url)
+        assert result["valid"] is True
+        assert not any(
+            "lookalike domain" in finding.lower()
+            for finding in result["findings"]
+        )
+
+
+def test_unrelated_business_domain_is_not_lookalike():
+    result = analyze_url("https://mybusiness.com")
+    assert result["valid"] is True
+    assert not any(
+        "lookalike domain" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_lookalike_detection_uses_registered_domain_label():
+    result = analyze_url("https://paypa1.com/login")
+    assert result["valid"] is True
+    assert any(
+        "lookalike domain" in finding.lower()
+        for finding in result["findings"]
+    )

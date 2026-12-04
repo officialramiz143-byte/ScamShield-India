@@ -1,4 +1,5 @@
 import ipaddress
+from difflib import SequenceMatcher
 import re
 from urllib.parse import urlparse
 
@@ -55,6 +56,53 @@ def has_brand_impersonation(host: str) -> bool:
         KNOWN_BRANDS.intersection(registered_tokens)
         and SUSPICIOUS_WORDS.intersection(registered_tokens)
     )
+
+
+
+def has_lookalike_domain(host: str) -> bool:
+    labels = host.lower().split(".")
+
+    if len(labels) < 2:
+        return False
+
+    suffix = ".".join(labels[-2:])
+
+    if suffix in MULTI_LABEL_SUFFIXES and len(labels) >= 3:
+        registered_index = len(labels) - 3
+    else:
+        registered_index = len(labels) - 2
+
+    domain_label = labels[registered_index]
+
+    if domain_label in KNOWN_BRANDS:
+        return False
+
+    normalized = (
+        domain_label
+        .replace("rn", "m")
+        .translate(str.maketrans({
+            "0": "o",
+            "1": "l",
+            "3": "e",
+            "4": "a",
+            "5": "s",
+            "7": "t",
+        }))
+    )
+
+    for brand in KNOWN_BRANDS:
+        if normalized == brand:
+            return True
+
+        if abs(len(normalized) - len(brand)) <= 1:
+            similarity = SequenceMatcher(
+                None, normalized, brand
+            ).ratio()
+
+            if similarity >= 0.86:
+                return True
+
+    return False
 
 
 def analyze_url(url: str) -> dict:
@@ -128,6 +176,11 @@ def analyze_url(url: str) -> dict:
     if has_brand_impersonation(host):
         findings.append(
             "Possible brand impersonation in hostname"
+        )
+
+    if has_lookalike_domain(host):
+        findings.append(
+            "Possible lookalike domain impersonating a known brand"
         )
 
     if parsed.username or parsed.password:
