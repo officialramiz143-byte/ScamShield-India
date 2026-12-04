@@ -8,6 +8,55 @@ SUSPICIOUS_WORDS = {
 }
 
 
+KNOWN_BRANDS = {
+    "paypal", "google", "amazon", "microsoft", "apple",
+    "sbi", "hdfc", "icici", "axis", "kotak",
+    "paytm", "phonepe", "gpay",
+}
+
+MULTI_LABEL_SUFFIXES = {
+    "co.in", "com.au", "co.uk", "co.nz",
+    "com.br", "co.jp", "com.sg",
+}
+
+
+def has_brand_impersonation(host: str) -> bool:
+    labels = host.lower().split(".")
+
+    if len(labels) < 2:
+        return False
+
+    suffix = ".".join(labels[-2:])
+
+    if suffix in MULTI_LABEL_SUFFIXES and len(labels) >= 3:
+        registered_index = len(labels) - 3
+    else:
+        registered_index = len(labels) - 2
+
+    subdomain_labels = labels[:registered_index]
+    registered_label = labels[registered_index]
+
+    def tokens(label: str) -> set[str]:
+        return {
+            token for token in re.split(r"[^a-z0-9]+", label)
+            if token
+        }
+
+    subdomain_tokens = set()
+    for label in subdomain_labels:
+        subdomain_tokens.update(tokens(label))
+
+    registered_tokens = tokens(registered_label)
+
+    if KNOWN_BRANDS.intersection(subdomain_tokens):
+        return True
+
+    return bool(
+        KNOWN_BRANDS.intersection(registered_tokens)
+        and SUSPICIOUS_WORDS.intersection(registered_tokens)
+    )
+
+
 def analyze_url(url: str) -> dict:
     candidate = url.strip()
 
@@ -75,6 +124,11 @@ def analyze_url(url: str) -> dict:
 
     findings = []
     host = hostname.lower()
+
+    if has_brand_impersonation(host):
+        findings.append(
+            "Possible brand impersonation in hostname"
+        )
 
     if parsed.username or parsed.password:
         findings.append("URL contains embedded credentials")

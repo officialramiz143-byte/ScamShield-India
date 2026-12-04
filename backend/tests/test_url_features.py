@@ -61,3 +61,27 @@ def test_hostname_with_consecutive_dots_is_rejected():
 def test_out_of_range_port_is_rejected():
     result = analyze_url("https://example.com:99999")
     assert result["valid"] is False
+
+
+def test_brand_name_in_deceptive_subdomain_is_flagged():
+    result = analyze_url("https://paypal.login.example.com")
+    assert result["valid"] is True
+    assert any("brand impersonation" in finding.lower() for finding in result["findings"])
+
+
+def test_brand_name_with_security_terms_is_flagged():
+    result = analyze_url("https://sbi-verify-account.example.com")
+    assert result["valid"] is True
+    assert any("brand impersonation" in finding.lower() for finding in result["findings"])
+
+
+def test_legitimate_brand_domain_is_not_flagged_as_impersonation():
+    result = analyze_url("https://www.sbi.co.in")
+    assert result["valid"] is True
+    assert not any("brand impersonation" in finding.lower() for finding in result["findings"])
+
+
+def test_brand_name_in_url_path_is_not_brand_impersonation():
+    result = analyze_url("https://example.com/paypal/login")
+    assert result["valid"] is True
+    assert not any("brand impersonation" in finding.lower() for finding in result["findings"])
