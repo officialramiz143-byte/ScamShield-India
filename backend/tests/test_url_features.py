@@ -46,3 +46,18 @@ def test_suspicious_keyword_in_path_is_not_hostname_finding():
     result = analyze_url("https://example.com/login")
     assert result["valid"] is True
     assert not any("Suspicious hostname keywords" in finding for finding in result["findings"])
+
+
+def test_hostname_starting_with_hyphen_is_rejected():
+    result = analyze_url("https://-example.com")
+    assert result["valid"] is False
+
+
+def test_hostname_with_consecutive_dots_is_rejected():
+    result = analyze_url("https://example..com")
+    assert result["valid"] is False
+
+
+def test_out_of_range_port_is_rejected():
+    result = analyze_url("https://example.com:99999")
+    assert result["valid"] is False

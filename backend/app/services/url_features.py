@@ -25,12 +25,46 @@ def analyze_url(url: str) -> dict:
             "findings": ["Malformed URL"],
         }
 
+    host = hostname.lower() if hostname else ""
+
+    try:
+        parsed.port
+    except ValueError:
+        return {
+            "valid": False,
+            "risk_score": 0,
+            "risk_level": "unknown",
+            "findings": ["Invalid URL port"],
+        }
+
+    try:
+        ipaddress.ip_address(host)
+        is_ip_address = True
+    except ValueError:
+        is_ip_address = False
+
+    invalid_hostname = (
+        not host
+        or any(char.isspace() for char in host)
+        or ".." in host
+        or host.startswith(".")
+        or host.endswith(".")
+    )
+
+    if not is_ip_address and not invalid_hostname:
+        labels = host.split(".")
+        invalid_hostname = any(
+            not label
+            or len(label) > 63
+            or label.startswith("-")
+            or label.endswith("-")
+            or not re.fullmatch(r"[a-z0-9-]+", label)
+            for label in labels
+        )
+
     if (
-        not hostname
-        or parsed.scheme not in {"http", "https"}
-        or any(char.isspace() for char in hostname)
-        or hostname.startswith(".")
-        or hostname.endswith(".")
+        parsed.scheme not in {"http", "https"}
+        or invalid_hostname
     ):
         return {
             "valid": False,
