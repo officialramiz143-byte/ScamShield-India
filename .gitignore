@@ -31,3 +31,7 @@ build/
 # Backup files
 *.backup
 *.bak
+
+# Uploaded files and temporary file-analysis data
+.scamshield_uploads/
+.scamshield_temp/

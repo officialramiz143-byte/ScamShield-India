@@ -657,3 +657,75 @@ footer p {
     padding: 22px;
   }
 }
+
+/* File analysis workspace */
+.file-workspace {
+  margin-top: 22px;
+  margin-bottom: 30px;
+}
+
+.file-description {
+  color: #89979e;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.file-workspace input[type="file"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px dashed #3a5148;
+  background: #080e13;
+  color: #a9b8bd;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.file-workspace input[type="file"]::file-selector-button {
+  padding: 9px 13px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #6be1b1;
+  color: #06150e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.file-results {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #293741;
+  border-radius: 10px;
+  background: #101a20;
+  overflow-wrap: anywhere;
+}
+
+.file-results h3 {
+  margin: 0 0 15px;
+  font-size: 15px;
+}
+
+.file-results p {
+  color: #a8b6bc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.file-results strong {
+  color: #e3eeee;
+}
+
+.file-hash {
+  display: block;
+  padding: 12px;
+  border-radius: 7px;
+  background: #080e13;
+  color: #73e5b8;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}

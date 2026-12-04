@@ -291,3 +291,39 @@ def test_sensitive_parameter_value_is_not_exposed_in_findings():
     )
     assert result["valid"] is True
     assert all(secret not in finding for finding in result["findings"])
+
+
+def test_multiple_suspicious_terms_in_path_are_flagged():
+    result = analyze_url("https://example.com/account/verify")
+    assert result["valid"] is True
+    assert any(
+        "suspicious path" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_secure_login_path_is_flagged():
+    result = analyze_url("https://example.com/secure-login")
+    assert result["valid"] is True
+    assert any(
+        "suspicious path" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_single_login_path_is_not_flagged_as_suspicious_path():
+    result = analyze_url("https://example.com/login")
+    assert result["valid"] is True
+    assert not any(
+        "suspicious path" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_normal_account_settings_path_is_not_flagged():
+    result = analyze_url("https://example.com/account/settings")
+    assert result["valid"] is True
+    assert not any(
+        "suspicious path" in finding.lower()
+        for finding in result["findings"]
+    )

@@ -40,3 +40,6 @@ app.include_router(url_router)
 from backend.app.api.combined import router as combined_router
 
 app.include_router(combined_router)
+from backend.app.api.files import router as files_router
+
+app.include_router(files_router)

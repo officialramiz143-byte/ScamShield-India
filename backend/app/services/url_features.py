@@ -180,6 +180,17 @@ def has_sensitive_parameters(parsed_url) -> bool:
 
 
 
+
+def has_suspicious_path(parsed_url) -> bool:
+    path_words = set(
+        re.split(r"[^a-z0-9]+", parsed_url.path.lower())
+    )
+
+    matched_words = path_words.intersection(SUSPICIOUS_WORDS)
+
+    return len(matched_words) >= 2
+
+
 def analyze_url(url: str) -> dict:
     candidate = url.strip()
 
@@ -247,6 +258,11 @@ def analyze_url(url: str) -> dict:
 
     findings = []
     host = hostname.lower()
+
+    if has_suspicious_path(parsed):
+        findings.append(
+            "URL contains a suspicious path with multiple security-related keywords"
+        )
 
     if has_sensitive_parameters(parsed):
         findings.append(
