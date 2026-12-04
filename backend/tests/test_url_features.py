@@ -22,3 +22,27 @@ def test_invalid_url_is_rejected():
 def test_http_url_gets_indicator():
     result = analyze_url("http://example.com")
     assert any("HTTPS" in finding for finding in result["findings"])
+
+
+def test_embedded_credentials_are_flagged():
+    result = analyze_url("https://user:password@example.com")
+    assert result["valid"] is True
+    assert any("embedded credentials" in finding for finding in result["findings"])
+
+
+def test_punycode_hostname_is_flagged():
+    result = analyze_url("https://xn--e1afmkfd.example")
+    assert result["valid"] is True
+    assert any("punycode" in finding.lower() for finding in result["findings"])
+
+
+def test_excessive_subdomains_are_flagged():
+    result = analyze_url("https://a.b.c.d.e.example.com")
+    assert result["valid"] is True
+    assert any("subdomains" in finding.lower() for finding in result["findings"])
+
+
+def test_suspicious_keyword_in_path_is_not_hostname_finding():
+    result = analyze_url("https://example.com/login")
+    assert result["valid"] is True
+    assert not any("Suspicious hostname keywords" in finding for finding in result["findings"])
