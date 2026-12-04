@@ -129,6 +129,14 @@ REDIRECT_PARAMETERS = {
     "return", "return_url", "continue",
     "next", "url", "target", "destination",
 }
+SENSITIVE_PARAMETERS = {
+    "password", "passwd", "pwd",
+    "otp", "one_time_password",
+    "upi_pin", "pin",
+    "card_number", "cardnumber",
+    "cvv", "cvc",
+    "access_token", "auth_token",
+}
 
 
 def has_external_redirect(parsed_url) -> bool:
@@ -158,6 +166,14 @@ def has_external_redirect(parsed_url) -> bool:
         )
 
         if destination_host and destination_host != source_host:
+            return True
+
+    return False
+
+
+def has_sensitive_parameters(parsed_url) -> bool:
+    for key, _ in parse_qsl(parsed_url.query):
+        if key.lower() in SENSITIVE_PARAMETERS:
             return True
 
     return False
@@ -231,6 +247,11 @@ def analyze_url(url: str) -> dict:
 
     findings = []
     host = hostname.lower()
+
+    if has_sensitive_parameters(parsed):
+        findings.append(
+            "URL contains sensitive parameter names associated with private information"
+        )
 
     if has_external_redirect(parsed):
         findings.append(

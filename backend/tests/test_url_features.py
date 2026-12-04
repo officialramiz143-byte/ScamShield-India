@@ -255,3 +255,39 @@ def test_encoded_path_is_not_automatically_flagged():
 def test_encoded_query_separator_is_not_automatically_flagged():
     result = analyze_url("https://example.com/search?q=hello%26admin%3Dtrue")
     assert result["valid"] is True
+
+
+def test_sensitive_password_parameter_is_flagged():
+    result = analyze_url("https://example.com/login?password=secret123")
+    assert result["valid"] is True
+    assert any(
+        "sensitive parameter" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_sensitive_upi_pin_parameter_is_flagged():
+    result = analyze_url("https://example.com/pay?upi_pin=123456")
+    assert result["valid"] is True
+    assert any(
+        "sensitive parameter" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_normal_query_parameters_are_not_flagged():
+    result = analyze_url("https://example.com/search?q=python&page=2")
+    assert result["valid"] is True
+    assert not any(
+        "sensitive parameter" in finding.lower()
+        for finding in result["findings"]
+    )
+
+
+def test_sensitive_parameter_value_is_not_exposed_in_findings():
+    secret = "my_private_password_987"
+    result = analyze_url(
+        f"https://example.com/login?password={secret}"
+    )
+    assert result["valid"] is True
+    assert all(secret not in finding for finding in result["findings"])
