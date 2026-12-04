@@ -204,3 +204,33 @@ def test_same_hostname_redirect_is_not_flagged():
         "external redirect" in finding.lower()
         for finding in result["findings"]
     )
+
+
+def test_bitly_shortener_is_flagged():
+    result = analyze_url("https://bit.ly/abc123")
+    assert result["valid"] is True
+    assert any("url shortener" in finding.lower() for finding in result["findings"])
+
+
+def test_tinyurl_shortener_is_flagged():
+    result = analyze_url("https://tinyurl.com/abc123")
+    assert result["valid"] is True
+    assert any("url shortener" in finding.lower() for finding in result["findings"])
+
+
+def test_t_co_shortener_is_flagged():
+    result = analyze_url("https://t.co/abc123")
+    assert result["valid"] is True
+    assert any("url shortener" in finding.lower() for finding in result["findings"])
+
+
+def test_normal_domain_is_not_flagged_as_shortener():
+    result = analyze_url("https://example.com")
+    assert result["valid"] is True
+    assert not any("url shortener" in finding.lower() for finding in result["findings"])
+
+
+def test_shortener_name_in_subdomain_is_not_flagged():
+    result = analyze_url("https://bit.ly.example.com")
+    assert result["valid"] is True
+    assert not any("url shortener" in finding.lower() for finding in result["findings"])

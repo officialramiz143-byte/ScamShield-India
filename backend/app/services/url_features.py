@@ -105,6 +105,25 @@ def has_lookalike_domain(host: str) -> bool:
     return False
 
 
+URL_SHORTENERS = {
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "buff.ly",
+    "rebrand.ly",
+    "cutt.ly",
+    "shorturl.at",
+}
+
+
+def is_url_shortener(host: str) -> bool:
+    normalized_host = host.lower().rstrip(".")
+    return normalized_host in URL_SHORTENERS
+
+
 REDIRECT_PARAMETERS = {
     "redirect", "redirect_url", "redirect_uri",
     "return", "return_url", "continue",
@@ -216,6 +235,11 @@ def analyze_url(url: str) -> dict:
     if has_external_redirect(parsed):
         findings.append(
             "URL contains a possible external redirect destination"
+        )
+
+    if is_url_shortener(host):
+        findings.append(
+            "URL uses a known URL shortener; final destination is obscured"
         )
 
     if has_brand_impersonation(host):
